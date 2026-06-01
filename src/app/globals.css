@@ -1,26 +1,239 @@
 @import "tailwindcss";
 
+@theme {
+  --color-primary: #7C3AED;
+  --color-primary-hover: #8B5CF6;
+  --color-accent: #22D3EE;
+  
+  --color-bg-app: #070B18;
+  --color-surface: #111827;
+  --color-elevated: #172033;
+  --color-glass: rgba(17, 24, 39, 0.72);
+  --color-border-subtle: rgba(148, 163, 184, 0.18);
+  --color-border-strong: rgba(129, 140, 248, 0.35);
+  
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-error: #FB7185;
+  
+  --color-text-main: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  
+  --color-input-bg: #0F172A;
+  
+  --background-image-main-grad: linear-gradient(135deg, #070B18 0%, #0B1024 45%, #111827 100%);
+  --background-image-own-msg: linear-gradient(135deg, #7C3AED, #2563EB);
+  --background-image-btn-grad: linear-gradient(135deg, #7C3AED, #2563EB);
+  
+  --animate-fade-in: fadeIn 0.22s ease-out forwards;
+  --animate-slide-in-right: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 🎨 NexChat Premium Dark-Glass Design System Variable Declarations */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-color: #7C3AED;       /* Deep Violet */
+  --primary-hover: #8B5CF6;       /* Bright Violet */
+  --secondary-color: #22D3EE;     /* Accent Cyan */
+  --background-color: #070B18;    /* Deep Midnight */
+  --surface-color: #111827;       /* Main Slate Card bg */
+  --elevated-surface: #172033;    /* Elevated card bg */
+  --glass-panel: rgba(17, 24, 39, 0.72);
+  --border-color: rgba(148, 163, 184, 0.18);
+  --strong-border: rgba(129, 140, 248, 0.35);
+  
+  --success-color: #34D399;       /* Light Emerald */
+  --warning-color: #FBBF24;       /* Soft Gold */
+  --error-color: #FB7185;         /* Soft Rose */
+  
+  --text-primary: #F8FAFC;        /* Slate 50 */
+  --text-secondary: #CBD5E1;      /* Slate 300 */
+  --text-muted: #94A3B8;          /* Slate 400 */
+  
+  --input-bg: #0F172A;            /* Dark Slate Input */
+  --own-bubble: linear-gradient(135deg, #7C3AED, #2563EB);
+  --other-bubble: #1E293B;
+  
+  --bg-gradient: linear-gradient(135deg, #070B18 0%, #0B1024 45%, #111827 100%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background-color);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom premium dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Modern inputs custom system style */
+.nex-input {
+  height: 44px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  padding: 0 16px;
+  font-size: 14px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nex-input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+  background-color: #0b1120;
+}
+
+.nex-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Primary buttons styling rules */
+.nex-btn {
+  height: 44px;
+  background: var(--own-bubble);
+  color: #ffffff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
+}
+
+.nex-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.nex-btn:active:not(:disabled) {
+  transform: scale(0.985) translateY(0);
+}
+
+.nex-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Secondary/Surface buttons */
+.nex-btn-secondary {
+  height: 44px;
+  background-color: var(--elevated-surface);
+  color: var(--text-primary);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--border-color);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.nex-btn-secondary:hover {
+  background-color: var(--surface-color);
+  border-color: var(--secondary-color);
+  transform: translateY(-1px);
+}
+
+/* Card widgets */
+.nex-card {
+  background: var(--glass-panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* Text status alerts */
+.text-success { color: var(--success-color); }
+.text-warning { color: var(--warning-color); }
+.text-error { color: var(--error-color); }
+.text-secondary-label { color: var(--text-secondary); }
+
+/* Monospace configuration */
+.nex-mono {
+  font-family: 'Source Code Pro', Courier, monospace;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.22s ease-out forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pulsing Status online indicators */
+.pulse-online {
+  position: relative;
+}
+
+.pulse-online::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--success-color);
+  animation: ripple 2s infinite ease-in-out;
+  opacity: 0.4;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.4; }
+  100% { transform: scale(2.2); opacity: 0; }
 }
