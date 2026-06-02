@@ -66,32 +66,12 @@ export default function DMsPage() {
   );
 
   return (
-    <div
-      className="h-screen w-full flex flex-col md:flex-row gap-3 p-3 pb-20 md:p-4 lg:gap-4 lg:p-5 overflow-hidden"
-      style={{
-        background: "#060912",
-        backgroundImage: `
-          radial-gradient(ellipse 60% 50% at 80% 10%, rgba(124,58,237,0.10) 0%, transparent 60%),
-          radial-gradient(ellipse 40% 50% at 10% 80%, rgba(34,211,238,0.06) 0%, transparent 60%)
-        `,
-      }}
-    >
+    <div className="nex-app-shell">
       {/* Sidebar */}
       <Sidebar />
 
       {/* Users List Panel */}
-      <div
-        className={`w-full md:w-[250px] flex flex-col shrink-0 h-full ${selectedUser ? "hidden md:flex" : "flex"}`}
-        style={{
-          background: "rgba(14, 21, 37, 0.82)",
-          backdropFilter: "blur(24px) saturate(180%)",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: "22px",
-          boxShadow: "0 20px 60px rgba(0,0,0,0.50)",
-          overflow: "hidden",
-        }}
-      >
+      <div className={`nex-rooms-col ${selectedUser ? "hidden md:flex" : "flex"}`}>
         {/* Header */}
         <div
           className="px-4 pt-5 pb-4 shrink-0"
@@ -102,13 +82,7 @@ export default function DMsPage() {
           </h2>
 
           {/* Search */}
-          <div
-            className="flex items-center gap-2 rounded-xl px-3 py-2 transition-all duration-200"
-            style={{
-              background: "rgba(6,9,18,0.60)",
-              border: "1px solid rgba(255,255,255,0.06)",
-            }}
-          >
+          <div className="nex-input-row px-3 py-2 bg-[#060912]/60 h-auto">
             <Search className="w-3.5 h-3.5 text-slate-500 shrink-0" strokeWidth={2} />
             <input
               type="text"
@@ -139,24 +113,8 @@ export default function DMsPage() {
                 <button
                   key={u._id}
                   onClick={() => setSelectedUser(u)}
-                  className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition-all duration-200 relative cursor-pointer animate-fadeIn"
-                  style={{
-                    animationDelay: `${i * 30}ms`,
-                    background: isSelected ? "rgba(124,58,237,0.14)" : "transparent",
-                    border: isSelected ? "1px solid rgba(124,58,237,0.28)" : "1px solid transparent",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isSelected) {
-                      e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isSelected) {
-                      e.currentTarget.style.background = "transparent";
-                      e.currentTarget.style.borderColor = "transparent";
-                    }
-                  }}
+                  className={`nex-user-item group ${isSelected ? "active" : ""}`}
+                  style={{ animationDelay: `${i * 30}ms` }}
                 >
                   {/* Avatar */}
                   <div className="relative shrink-0">
@@ -177,16 +135,10 @@ export default function DMsPage() {
 
                   {/* Info */}
                   <div className="text-left min-w-0 flex-1">
-                    <p
-                      className="text-[13px] font-semibold truncate transition-colors"
-                      style={{ color: isSelected ? "#F1F5F9" : "#94A3B8" }}
-                    >
+                    <p className={`text-[13px] font-semibold truncate transition-colors ${isSelected ? "text-[#F1F5F9]" : "text-[#94A3B8]"}`}>
                       {u.username}
                     </p>
-                    <p
-                      className="text-[10px] font-medium mt-0.5"
-                      style={{ color: userOnline ? "#34D399" : "#475569" }}
-                    >
+                    <p className={`text-[10px] font-medium mt-0.5 ${userOnline ? "text-[#34D399]" : "text-[#475569]"}`}>
                       {userOnline ? "Online" : "Offline"}
                     </p>
                   </div>
@@ -198,56 +150,44 @@ export default function DMsPage() {
       </div>
 
       {/* DM Chat Area */}
-      <div
-        className={`flex-1 flex flex-col min-w-0 h-full ${selectedUser ? "flex" : "hidden md:flex"}`}
-        style={{
-          background: "rgba(14, 21, 37, 0.78)",
-          backdropFilter: "blur(24px) saturate(180%)",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: "22px",
-          boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
-          overflow: "hidden",
-        }}
-      >
+      <div className={`nex-workspace ${selectedUser ? "flex" : "hidden md:flex"}`}>
         {selectedUser ? (
           <>
             {/* Header */}
-            <div
-              className="flex items-center gap-2 md:gap-3 px-4 md:px-6 shrink-0"
-              style={{ height: 60, borderBottom: "1px solid rgba(255,255,255,0.07)" }}
-            >
-              {/* Mobile Back Button */}
-              <button
-                onClick={() => setSelectedUser(null)}
-                className="flex md:hidden items-center justify-center w-8 h-8 rounded-xl bg-white/5 border border-white/8 text-slate-300 hover:text-white cursor-pointer mr-1 shrink-0"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
+            <div className="nex-header-bar">
+              <div className="flex items-center gap-2 md:gap-3">
+                {/* Mobile Back Button */}
+                <button
+                  onClick={() => setSelectedUser(null)}
+                  className="flex md:hidden items-center justify-center w-8 h-8 rounded-xl bg-white/5 border border-white/8 text-slate-300 hover:text-white cursor-pointer mr-1 shrink-0"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
 
-              <div className="relative">
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold"
-                  style={{ background: "linear-gradient(135deg, #7C3AED, #2563EB)" }}
-                >
-                  {selectedUser.username[0].toUpperCase()}
+                <div className="relative">
+                  <div
+                    className="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold"
+                    style={{ background: "linear-gradient(135deg, #7C3AED, #2563EB)" }}
+                  >
+                    {selectedUser.username[0].toUpperCase()}
+                  </div>
+                  <div
+                    className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full ${onlineUsers.includes(selectedUser._id) ? "pulse-online" : ""}`}
+                    style={{
+                      background: onlineUsers.includes(selectedUser._id) ? "#34D399" : "#475569",
+                      border: "2px solid #060912",
+                    }}
+                  />
                 </div>
-                <div
-                  className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full ${onlineUsers.includes(selectedUser._id) ? "pulse-online" : ""}`}
-                  style={{
-                    background: onlineUsers.includes(selectedUser._id) ? "#34D399" : "#475569",
-                    border: "2px solid #060912",
-                  }}
-                />
-              </div>
-              <div>
-                <h2 className="text-white font-bold text-sm leading-tight">{selectedUser.username}</h2>
-                <p
-                  className="text-[11px] font-medium"
-                  style={{ color: onlineUsers.includes(selectedUser._id) ? "#34D399" : "#64748B" }}
-                >
-                  {onlineUsers.includes(selectedUser._id) ? "Online" : "Offline"}
-                </p>
+                <div>
+                  <h2 className="text-white font-bold text-sm leading-tight">{selectedUser.username}</h2>
+                  <p
+                    className="text-[11px] font-medium"
+                    style={{ color: onlineUsers.includes(selectedUser._id) ? "#34D399" : "#64748B" }}
+                  >
+                    {onlineUsers.includes(selectedUser._id) ? "Online" : "Offline"}
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -255,13 +195,7 @@ export default function DMsPage() {
             <div className="flex-1 overflow-y-auto py-4 px-5 space-y-1.5">
               {currentMessages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-slate-500 select-none">
-                  <div
-                    className="w-16 h-16 rounded-3xl flex items-center justify-center mb-4"
-                    style={{
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.07)",
-                    }}
-                  >
+                  <div className="w-16 h-16 rounded-3xl flex items-center justify-center mb-4 bg-white/5 border border-white/10">
                     <CheckCheck className="w-8 h-8 text-emerald-400 opacity-40" strokeWidth={2} />
                   </div>
                   <p className="font-bold text-white text-sm">No messages yet</p>
@@ -289,24 +223,7 @@ export default function DMsPage() {
                       </div>
 
                       {/* Bubble */}
-                      <div
-                        className="max-w-[68%] rounded-2xl px-4 py-2.5 shadow-md"
-                        style={
-                          isOwn
-                            ? {
-                                background: "linear-gradient(135deg, #7C3AED, #2563EB)",
-                                color: "#fff",
-                                borderBottomRightRadius: 6,
-                                boxShadow: "0 4px 18px rgba(124,58,237,0.25)",
-                              }
-                            : {
-                                background: "rgba(26, 34, 53, 0.90)",
-                                border: "1px solid rgba(255,255,255,0.07)",
-                                color: "#E2E8F0",
-                                borderBottomLeftRadius: 6,
-                              }
-                        }
-                      >
+                      <div className={`max-w-[68%] shadow-md ${isOwn ? 'nex-msg-own' : 'nex-msg-other'}`}>
                         <p className="text-[13.5px] leading-relaxed break-words">{msg.content}</p>
                         <p
                           className="text-[9px] font-medium mt-1 text-right"
@@ -327,41 +244,23 @@ export default function DMsPage() {
               className="px-5 pb-5 pt-3 shrink-0"
               style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
             >
-              <div
-                className="flex items-center gap-3 rounded-2xl px-4 py-2.5 transition-all duration-200"
-                style={{
-                  background: "rgba(6,9,18,0.65)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                }}
-              >
+              <div className="nex-input-row w-full p-1 pl-4 pr-1 bg-[#1a2235]">
                 <input
                   type="text"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleSend()}
                   placeholder={`Message ${selectedUser.username}…`}
-                  className="flex-1 bg-transparent text-white text-sm placeholder-slate-600 focus:outline-none py-1"
+                  className="flex-1 bg-transparent text-white text-sm placeholder-slate-600 focus:outline-none"
                   style={{ caretColor: "#22D3EE" }}
                 />
                 <button
                   onClick={handleSend}
                   disabled={!message.trim()}
-                  className="h-8 w-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
-                  style={
-                    message.trim()
-                      ? {
-                          background: "linear-gradient(135deg, #7C3AED, #2563EB)",
-                          boxShadow: "0 4px 14px rgba(124,58,237,0.35)",
-                        }
-                      : {
-                          background: "rgba(255,255,255,0.06)",
-                          cursor: "not-allowed",
-                          opacity: 0.45,
-                        }
-                  }
+                  className={`shrink-0 flex h-10 w-10 items-center justify-center rounded-[12px] transition-all duration-200 cursor-pointer ${message.trim() ? 'bg-gradient-to-r from-violet-600 to-blue-600 shadow-md hover:brightness-110' : 'bg-white/5 opacity-50 cursor-not-allowed'}`}
                 >
                   <Send
-                    className="w-3.5 h-3.5"
+                    className="w-4 h-4"
                     strokeWidth={2}
                     style={{ color: message.trim() ? "#fff" : "#64748B" }}
                   />
@@ -372,14 +271,7 @@ export default function DMsPage() {
         ) : (
           /* Welcome */
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8 select-none">
-            <div
-              className="w-20 h-20 rounded-[24px] flex items-center justify-center mb-6"
-              style={{
-                background: "rgba(124,58,237,0.10)",
-                border: "1px solid rgba(124,58,237,0.20)",
-                boxShadow: "0 0 40px rgba(124,58,237,0.08)",
-              }}
-            >
+            <div className="w-20 h-20 rounded-[24px] flex items-center justify-center mb-6 bg-violet-500/10 border border-violet-500/20 shadow-[0_0_40px_rgba(124,58,237,0.1)]">
               <MessageSquare className="w-9 h-9 text-violet-400 opacity-60" strokeWidth={1.5} />
             </div>
             <h3 className="text-xl font-bold text-white">Your Direct Messages</h3>

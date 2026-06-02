@@ -75,25 +75,7 @@ export default function MessageBubble({ message, roomId }) {
             </span>
           )}
 
-          {/* Bubble */}
-          <div
-            className="relative rounded-2xl px-4 py-2.5 text-sm shadow-md w-fit max-w-full"
-            style={
-              isOwn
-                ? {
-                    background: "linear-gradient(135deg, #7C3AED, #2563EB)",
-                    color: "#fff",
-                    borderBottomRightRadius: 6,
-                    boxShadow: "0 4px 20px rgba(124,58,237,0.28)",
-                  }
-                : {
-                    background: "rgba(26, 34, 53, 0.90)",
-                    border: "1px solid rgba(255,255,255,0.07)",
-                    color: "#E2E8F0",
-                    borderBottomLeftRadius: 6,
-                  }
-            }
-          >
+          <div className={`relative px-4 py-2.5 text-sm shadow-md w-fit max-w-full ${isOwn ? 'nex-msg-own' : 'nex-msg-other'}`}>
             {isEditing ? (
               <div
                 className="flex gap-2 items-center animate-fadeIn rounded-xl p-1.5"
@@ -216,13 +198,7 @@ export default function MessageBubble({ message, roomId }) {
                 <button
                   key={r.emoji}
                   onClick={() => handleReaction(r.emoji)}
-                  className="flex items-center gap-1 rounded-full px-2 py-0.5 text-xs transition cursor-pointer"
-                  style={{
-                    background: "rgba(255,255,255,0.06)",
-                    border: "1px solid rgba(255,255,255,0.10)",
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(34,211,238,0.30)"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.10)"; }}
+                  className="flex items-center gap-1 rounded-full px-2 py-0.5 text-xs transition cursor-pointer bg-white/5 border border-white/10 hover:border-cyan-400/50"
                 >
                   <span className="text-[13px]">{r.emoji}</span>
                   <span className="text-[10px] font-bold text-cyan-400">{r.users?.length}</span>

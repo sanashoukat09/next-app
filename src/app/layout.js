@@ -19,7 +19,7 @@ export default function RootLayout({ children }) {
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body className="bg-[#060912] text-[#F1F5F9] antialiased font-sans">
+      <body className={`${inter.variable} font-sans antialiased`}>
         {children}
         <Toaster
           position="top-right"

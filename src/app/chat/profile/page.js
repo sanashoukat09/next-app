@@ -57,50 +57,24 @@ export default function ProfilePage() {
   const isBioTooLong = form.bio.length > 150;
 
   return (
-    <div
-      className="h-screen w-full flex flex-col md:flex-row gap-3 p-3 pb-20 md:p-4 lg:gap-4 lg:p-5 overflow-hidden"
-      style={{
-        background: "#060912",
-        backgroundImage: `
-          radial-gradient(ellipse 60% 50% at 20% 10%, rgba(124,58,237,0.10) 0%, transparent 60%),
-          radial-gradient(ellipse 40% 50% at 85% 80%, rgba(34,211,238,0.06) 0%, transparent 60%)
-        `,
-      }}
-    >
+    <div className="nex-app-shell">
       <Sidebar />
       <div className="hidden md:block w-[260px] shrink-0 h-full">
         <RoomsList />
       </div>
 
       {/* Main Content */}
-      <div
-        className="flex-1 flex flex-col min-w-0 h-full overflow-hidden"
-        style={{
-          background: "rgba(14, 21, 37, 0.78)",
-          backdropFilter: "blur(24px) saturate(180%)",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: "22px",
-          boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
-        }}
-      >
+      <div className="nex-workspace flex-1 flex flex-col min-w-0 h-full overflow-hidden">
         {/* Header */}
-        <div
-          className="flex items-center gap-3 px-6 shrink-0"
-          style={{ height: 60, borderBottom: "1px solid rgba(255,255,255,0.07)" }}
-        >
-          <div
-            className="w-8 h-8 rounded-xl flex items-center justify-center"
-            style={{
-              background: "rgba(124,58,237,0.14)",
-              border: "1px solid rgba(124,58,237,0.28)",
-            }}
-          >
-            <User className="w-4 h-4 text-violet-400" strokeWidth={2} />
-          </div>
-          <div>
-            <h2 className="text-white font-bold text-sm leading-tight">Profile Settings</h2>
-            <p className="text-slate-500 text-[11px] mt-0.5">Manage your account and preferences</p>
+        <div className="nex-header-bar shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-xl flex items-center justify-center bg-violet-500/10 border border-violet-500/20">
+              <User className="w-4 h-4 text-violet-400" strokeWidth={2} />
+            </div>
+            <div>
+              <h2 className="text-white font-bold text-sm leading-tight">Profile Settings</h2>
+              <p className="text-slate-500 text-[11px] mt-0.5">Manage your account and preferences</p>
+            </div>
           </div>
         </div>
 
@@ -109,14 +83,7 @@ export default function ProfilePage() {
           <div className="w-full max-w-2xl animate-fadeInUp">
 
             {/* Profile Card */}
-            <div
-              className="rounded-2xl p-7"
-              style={{
-                background: "rgba(26, 34, 53, 0.60)",
-                border: "1px solid rgba(255,255,255,0.07)",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.30)",
-              }}
-            >
+            <div className="nex-card rounded-2xl p-7">
               <div className="flex flex-col md:flex-row gap-8 items-start">
 
                 {/* Avatar Panel */}
@@ -187,21 +154,7 @@ export default function ProfilePage() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
                       Username
                     </label>
-                    <div
-                      className="flex h-[46px] items-center gap-3 rounded-2xl px-4 transition-all duration-200"
-                      style={{
-                        background: "rgba(6,9,18,0.65)",
-                        border: "1px solid rgba(255,255,255,0.08)",
-                      }}
-                      onFocus={(e) => {
-                        e.currentTarget.style.borderColor = "rgba(34,211,238,0.35)";
-                        e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,211,238,0.08)";
-                      }}
-                      onBlur={(e) => {
-                        e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                        e.currentTarget.style.boxShadow = "none";
-                      }}
-                    >
+                    <div className="nex-input-row w-full p-0 px-4 h-[46px]">
                       <User className="w-4 h-4 text-slate-500 shrink-0" strokeWidth={2} />
                       <input
                         type="text"
@@ -246,23 +199,7 @@ export default function ProfilePage() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
                       Bio
                     </label>
-                    <div
-                      className="rounded-2xl px-4 py-3 transition-all duration-200"
-                      style={{
-                        background: "rgba(6,9,18,0.65)",
-                        border: `1px solid ${isBioTooLong ? "rgba(251,113,133,0.40)" : "rgba(255,255,255,0.08)"}`,
-                      }}
-                      onFocus={(e) => {
-                        if (!isBioTooLong) {
-                          e.currentTarget.style.borderColor = "rgba(34,211,238,0.35)";
-                          e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,211,238,0.08)";
-                        }
-                      }}
-                      onBlur={(e) => {
-                        e.currentTarget.style.borderColor = isBioTooLong ? "rgba(251,113,133,0.40)" : "rgba(255,255,255,0.08)";
-                        e.currentTarget.style.boxShadow = "none";
-                      }}
-                    >
+                    <div className={`nex-input-row w-full h-auto items-start py-3 px-4 ${isBioTooLong ? 'border-rose-400 shadow-[0_0_0_2px_rgba(251,113,133,0.1)]' : ''}`}>
                       <textarea
                         value={form.bio}
                         onChange={(e) => setForm({ ...form, bio: e.target.value })}
@@ -296,8 +233,7 @@ export default function ProfilePage() {
 
               {/* Account Info */}
               <div
-                className="mt-7 pt-6 space-y-3"
-                style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+                className="mt-7 pt-6 space-y-3 border-t border-white/5"
               >
                 <h3 className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Account</h3>
                 <div className="flex items-center gap-2.5">

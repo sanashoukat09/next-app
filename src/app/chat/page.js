@@ -123,36 +123,15 @@ export default function ChatPage() {
   };
 
   return (
-    <main
-      className="h-screen w-full flex flex-col md:flex-row gap-3 p-3 pb-20 md:p-4 lg:gap-4 lg:p-5 overflow-hidden relative"
-      style={{
-        background: "#060912",
-        backgroundImage: `
-          radial-gradient(ellipse 70% 50% at 70% 0%, rgba(124,58,237,0.12) 0%, transparent 60%),
-          radial-gradient(ellipse 50% 60% at 10% 90%, rgba(34,211,238,0.07) 0%, transparent 60%)
-        `,
-      }}
-    >
+    <main className="nex-app-shell">
       {/* Sidebar */}
       <Sidebar />
 
-      {/* Rooms Column wrapper */}
-      <div className={`w-full md:w-[260px] shrink-0 h-full ${selectedRoom ? "hidden md:block" : "block"}`}>
+      <div className={`nex-rooms-col ${selectedRoom ? "hidden md:flex" : "flex"}`}>
         <RoomsList onRoomSelect={setSelectedRoom} activeRoomId={selectedRoom?._id} />
       </div>
 
-      {/* Main Chat Workspace */}
-      <div
-        className={`flex-1 flex flex-col min-w-0 h-full relative overflow-hidden ${selectedRoom ? "flex" : "hidden md:flex"}`}
-        style={{
-          background: "rgba(14, 21, 37, 0.78)",
-          backdropFilter: "blur(24px) saturate(180%)",
-          WebkitBackdropFilter: "blur(24px) saturate(180%)",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: "22px",
-          boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
-        }}
-      >
+      <div className={`nex-workspace ${selectedRoom ? "flex" : "hidden md:flex"}`}>
 
         {/* Reconnecting Banner */}
         {!isConnected && (
@@ -171,14 +150,7 @@ export default function ChatPage() {
 
         {selectedRoom ? (
           <>
-            {/* Room Header */}
-            <div
-              className="h-15 flex items-center justify-between px-4 md:px-6 shrink-0"
-              style={{
-                height: 60,
-                borderBottom: "1px solid rgba(255,255,255,0.07)",
-              }}
-            >
+            <div className="nex-header-bar">
               <div className="flex items-center gap-2 md:gap-3 min-w-0">
                 {/* Mobile Back Button */}
                 <button
@@ -280,13 +252,7 @@ export default function ChatPage() {
             <div className="flex-1 overflow-y-auto py-3">
               {roomMessages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-slate-500 select-none">
-                  <div
-                    className="w-16 h-16 rounded-3xl flex items-center justify-center mb-4"
-                    style={{
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                    }}
-                  >
+                  <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-white/5 border border-white/10">
                     <Sparkles className="w-7 h-7 text-violet-400 opacity-60" strokeWidth={1.5} />
                   </div>
                   <p className="font-bold text-white text-sm">Welcome to #{selectedRoom.name}</p>
@@ -305,13 +271,7 @@ export default function ChatPage() {
               {/* Typing */}
               {typing.length > 0 && (
                 <div className="flex items-center gap-3 px-5 py-2 animate-fadeIn">
-                  <div
-                    className="flex items-center gap-2.5 rounded-2xl px-4 py-2.5"
-                    style={{
-                      background: "rgba(26,34,53,0.90)",
-                      border: "1px solid rgba(255,255,255,0.07)",
-                    }}
-                  >
+                  <div className="flex items-center gap-2.5 rounded-2xl px-4 py-2.5 bg-[#1a2235]/90 border border-white/10">
                     <div className="flex gap-1">
                       {[0, 1, 2].map((i) => (
                         <span key={i} className="typing-dot" style={{ animationDelay: `${i * 0.15}s` }} />
@@ -332,14 +292,7 @@ export default function ChatPage() {
         ) : (
           /* Welcome State */
           <div className="flex-1 flex flex-col items-center justify-center text-center p-8 select-none">
-            <div
-              className="w-20 h-20 rounded-[24px] flex items-center justify-center mb-6"
-              style={{
-                background: "rgba(124,58,237,0.10)",
-                border: "1px solid rgba(124,58,237,0.20)",
-                boxShadow: "0 0 40px rgba(124,58,237,0.10)",
-              }}
-            >
+            <div className="w-20 h-20 rounded-[24px] flex items-center justify-center mb-6 bg-violet-500/10 border border-violet-500/20 shadow-[0_0_40px_rgba(124,58,237,0.1)]">
               <MessageSquare className="w-9 h-9 text-violet-400 opacity-70" strokeWidth={1.5} />
             </div>
             <h3 className="text-xl font-bold text-white">Welcome to NexChat</h3>

@@ -23,14 +23,7 @@ export default function Sidebar() {
   const totalUnread = Object.values(unreadCounts).reduce((a, b) => a + b, 0);
 
   return (
-    <aside
-      className="fixed bottom-0 left-0 right-0 h-16 w-full flex flex-row items-center justify-around px-2.5 z-40 border-t border-white/8 rounded-t-[20px] rounded-b-none md:relative md:bottom-auto md:left-auto md:right-auto md:h-full md:w-[72px] md:flex-col md:py-5 md:gap-4 md:rounded-[22px] md:justify-start md:border md:border-white/8 shadow-2xl shrink-0"
-      style={{
-        background: "rgba(14, 21, 37, 0.85)",
-        backdropFilter: "blur(24px) saturate(180%)",
-        WebkitBackdropFilter: "blur(24px) saturate(180%)",
-      }}
-    >
+    <aside className="nex-sidebar">
 
       {/* Brand Logo */}
       <Link
@@ -43,7 +36,6 @@ export default function Sidebar() {
         title="NexChat"
       >
         <MessageSquare className="h-5 w-5 text-white" strokeWidth={2.5} />
-
         {/* Tooltip */}
         <span
           className="pointer-events-none absolute left-[56px] whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-semibold opacity-0 transition-all duration-200 hidden md:group-hover:opacity-100"
@@ -60,7 +52,7 @@ export default function Sidebar() {
       </Link>
 
       {/* Divider */}
-      <div className="hidden md:block h-px w-9 shrink-0" style={{ background: "rgba(255,255,255,0.07)" }} />
+      <div className="hidden md:block h-px w-9 shrink-0 my-4" style={{ background: "rgba(255,255,255,0.07)" }} />
 
       {/* Nav items */}
       <div className="flex flex-row justify-around w-full gap-0 md:flex-col md:gap-2 md:items-center">
@@ -70,35 +62,7 @@ export default function Sidebar() {
             <Link
               key={href}
               href={href}
-              className="group relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200"
-              style={
-                isActive
-                  ? {
-                      background: "rgba(124,58,237,0.18)",
-                      border: "1px solid rgba(124,58,237,0.35)",
-                      color: "#A78BFA",
-                      boxShadow: "0 0 16px rgba(124,58,237,0.15)",
-                    }
-                  : {
-                      background: "transparent",
-                      border: "1px solid transparent",
-                      color: "#64748B",
-                    }
-              }
-              onMouseEnter={(e) => {
-                if (!isActive) {
-                  e.currentTarget.style.background = "rgba(255,255,255,0.05)";
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                  e.currentTarget.style.color = "#CBD5E1";
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isActive) {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.borderColor = "transparent";
-                  e.currentTarget.style.color = "#64748B";
-                }
-              }}
+              className={`nex-nav-item group ${isActive ? 'active' : ''}`}
             >
               <Icon className="h-[18px] w-[18px] transition-all duration-200" strokeWidth={2} />
 
@@ -134,37 +98,9 @@ export default function Sidebar() {
           return (
             <Link
               href="/chat/notifications"
-              className="group relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200"
-              style={
-                isActive
-                  ? {
-                      background: "rgba(124,58,237,0.18)",
-                      border: "1px solid rgba(124,58,237,0.35)",
-                      color: "#A78BFA",
-                      boxShadow: "0 0 16px rgba(124,58,237,0.15)",
-                    }
-                  : {
-                      background: "transparent",
-                      border: "1px solid transparent",
-                      color: totalUnread > 0 ? "#FB7185" : "#64748B",
-                    }
-              }
-              onMouseEnter={(e) => {
-                if (!isActive) {
-                  e.currentTarget.style.background = "rgba(255,255,255,0.05)";
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                  e.currentTarget.style.color = "#CBD5E1";
-                }
-              }}
-              onMouseLeave={(e) => {
-                if (!isActive) {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.borderColor = "transparent";
-                  e.currentTarget.style.color = totalUnread > 0 ? "#FB7185" : "#64748B";
-                }
-              }}
+              className={`nex-nav-item group ${isActive ? 'active' : ''}`}
             >
-              <Bell className="h-[18px] w-[18px]" strokeWidth={2} />
+              <Bell className="h-[18px] w-[18px]" strokeWidth={2} style={totalUnread > 0 ? { color: "#FB7185" } : {}} />
 
               {totalUnread > 0 && (
                 <span
@@ -229,7 +165,7 @@ export default function Sidebar() {
           <span
             className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full pulse-online"
             style={{
-              background: isOnline ? "#34D399" : "#475569",
+               background: isOnline ? "#34D399" : "#475569",
               border: "2px solid #060912",
             }}
           />
@@ -238,7 +174,7 @@ export default function Sidebar() {
           <span
             className="pointer-events-none absolute left-[50px] whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-semibold opacity-0 transition-all duration-200 hidden md:group-hover:opacity-100"
             style={{
-              background: "rgba(14,21,37,0.96)",
+               background: "rgba(14,21,37,0.96)",
               border: "1px solid rgba(255,255,255,0.10)",
               color: "#F1F5F9",
               boxShadow: "0 8px 24px rgba(0,0,0,0.40)",
@@ -253,29 +189,14 @@ export default function Sidebar() {
         {/* Sign out */}
         <button
           onClick={logout}
-          className="group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-200 active:scale-95 cursor-pointer"
-          style={{
-            background: "transparent",
-            border: "1px solid transparent",
-            color: "#64748B",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = "rgba(251,113,133,0.10)";
-            e.currentTarget.style.borderColor = "rgba(251,113,133,0.20)";
-            e.currentTarget.style.color = "#FB7185";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = "transparent";
-            e.currentTarget.style.borderColor = "transparent";
-            e.currentTarget.style.color = "#64748B";
-          }}
+          className="nex-nav-item group mt-2"
         >
-          <LogOut className="h-[17px] w-[17px] transition-colors duration-200" strokeWidth={2} />
+          <LogOut className="h-[17px] w-[17px] transition-colors duration-200 group-hover:text-rose-400" strokeWidth={2} />
 
           <span
             className="pointer-events-none absolute left-[56px] whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-semibold opacity-0 transition-all duration-200 hidden md:group-hover:opacity-100"
             style={{
-              background: "rgba(14,21,37,0.96)",
+               background: "rgba(14,21,37,0.96)",
               border: "1px solid rgba(251,113,133,0.20)",
               color: "#FB7185",
               boxShadow: "0 8px 24px rgba(0,0,0,0.40)",
