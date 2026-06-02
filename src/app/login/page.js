@@ -55,7 +55,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen overflow-hidden relative flex items-center justify-center bg-[#060912]">
+    <main className="nex-auth-page">
 
       {/* Animated orb backgrounds */}
       <div
@@ -158,17 +158,7 @@ export default function LoginPage() {
 
           {/* ── RIGHT CARD ── */}
           <section className="mx-auto w-full max-w-[420px] animate-fadeInUp" style={{ animationDelay: "80ms" }}>
-            <div
-              className="flex flex-col rounded-[28px] shadow-2xl"
-              style={{
-                background: "rgba(14, 21, 37, 0.82)",
-                backdropFilter: "blur(24px) saturate(180%)",
-                WebkitBackdropFilter: "blur(24px) saturate(180%)",
-                border: "1px solid rgba(255,255,255,0.10)",
-                boxShadow: "0 32px 80px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.07)",
-                padding: "40px 32px 44px 32px",
-              }}
-            >
+            <div className="nex-auth-card flex flex-col">
               {/* Mobile Brand */}
               <div className="mb-8 flex flex-col items-center text-center lg:hidden">
                 <div
@@ -212,22 +202,8 @@ export default function LoginPage() {
                   >
                     Email address
                   </label>
-                  <div
-                    className="flex h-[54px] w-full items-center gap-3 rounded-2xl px-4.5 transition-all duration-200"
-                    style={{
-                      background: "rgba(6,9,18,0.70)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                    }}
-                    onFocus={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(34,211,238,0.40)";
-                      e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,211,238,0.10)";
-                    }}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
-                  >
-                    <Mail className="h-4.5 w-4.5 shrink-0 text-slate-500" style={{ display: "block" }} />
+                  <div className="nex-input-row">
+                    <Mail className="h-4.5 w-4.5 shrink-0 text-slate-500" />
                     <input
                       id="email"
                       name="email"
@@ -239,8 +215,6 @@ export default function LoginPage() {
                         setInlineError("");
                         setForm({ ...form, email: e.target.value });
                       }}
-                      className="min-w-0 flex-1 bg-transparent text-[14.5px] text-white placeholder-slate-600 focus:outline-none py-1.5 p-0 m-0 border-none leading-none self-center"
-                      style={{ height: "auto", border: "none", outline: "none", boxShadow: "none" }}
                     />
                   </div>
                 </div>
@@ -253,22 +227,8 @@ export default function LoginPage() {
                   >
                     Password
                   </label>
-                  <div
-                    className="flex h-[54px] w-full items-center gap-3 rounded-2xl px-4.5 transition-all duration-200"
-                    style={{
-                      background: "rgba(6,9,18,0.70)",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                    }}
-                    onFocus={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(34,211,238,0.40)";
-                      e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,211,238,0.10)";
-                    }}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                      e.currentTarget.style.boxShadow = "none";
-                    }}
-                  >
-                    <Lock className="h-4.5 w-4.5 shrink-0 text-slate-500" style={{ display: "block" }} />
+                  <div className="nex-input-row pr-1.5">
+                    <Lock className="h-4.5 w-4.5 shrink-0 text-slate-500" />
                     <input
                       id="password"
                       name="password"
@@ -280,20 +240,14 @@ export default function LoginPage() {
                         setInlineError("");
                         setForm({ ...form, password: e.target.value });
                       }}
-                      className="min-w-0 flex-1 bg-transparent text-[14.5px] text-white placeholder-slate-600 focus:outline-none py-1.5 p-0 m-0 border-none leading-none self-center"
-                      style={{ height: "auto", border: "none", outline: "none", boxShadow: "none" }}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      className="shrink-0 rounded-lg p-1 text-slate-500 transition hover:text-slate-300 focus:outline-none cursor-pointer flex items-center justify-center"
+                      className="shrink-0 rounded-lg p-2 text-slate-500 transition hover:text-slate-300 focus:outline-none cursor-pointer flex items-center justify-center hover:bg-white/5"
                       aria-label={showPassword ? "Hide password" : "Show password"}
                     >
-                      {showPassword ? (
-                        <EyeOff className="h-4 w-4" />
-                      ) : (
-                        <Eye className="h-4 w-4" />
-                      )}
+                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </div>
                 </div>
@@ -303,7 +257,6 @@ export default function LoginPage() {
                   type="submit"
                   disabled={isLoading}
                   className="nex-btn mt-3 w-full"
-                  style={{ height: 52, borderRadius: 16 }}
                 >
                   {isLoading ? (
                     <>

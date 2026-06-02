@@ -51,18 +51,7 @@ export default function RoomsList({ onRoomSelect, activeRoomId }) {
   );
 
   return (
-    <div
-      className="w-full flex flex-col shrink-0 h-full relative"
-      style={{
-        background: "rgba(14, 21, 37, 0.82)",
-        backdropFilter: "blur(24px) saturate(180%)",
-        WebkitBackdropFilter: "blur(24px) saturate(180%)",
-        border: "1px solid rgba(255,255,255,0.08)",
-        borderRadius: "22px",
-        boxShadow: "0 20px 60px rgba(0,0,0,0.50)",
-        overflow: "hidden",
-      }}
-    >
+    <div className="nex-rooms-col bg-[#0e1525]/90 border border-white/10 rounded-[22px] overflow-hidden shadow-2xl relative">
       {/* Header */}
       <div
         className="px-4 pt-5 pb-4 shrink-0"
@@ -246,25 +235,7 @@ export default function RoomsList({ onRoomSelect, activeRoomId }) {
               <button
                 key={room._id}
                 onClick={() => handleRoomClick(room)}
-                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl transition-all duration-200 group relative cursor-pointer animate-fadeIn"
-                style={{
-                  animationDelay: `${i * 25}ms`,
-                  background: isActive ? "rgba(124,58,237,0.14)" : "transparent",
-                  border: isActive ? "1px solid rgba(124,58,237,0.28)" : "1px solid transparent",
-                  boxShadow: isActive ? "0 0 18px rgba(124,58,237,0.10)" : "none",
-                }}
-                onMouseEnter={(e) => {
-                  if (!isActive) {
-                    e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                    e.currentTarget.style.borderColor = "rgba(255,255,255,0.06)";
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive) {
-                    e.currentTarget.style.background = "transparent";
-                    e.currentTarget.style.borderColor = "transparent";
-                  }
-                }}
+                className={`nex-channel-item ${isActive ? 'active' : ''}`}
               >
                 {/* Channel Icon */}
                 <div

@@ -74,10 +74,7 @@ export default function MessageInput({ roomId, placeholder }) {
   const canSend = !uploading && (content.trim() || file);
 
   return (
-    <div
-      className="px-5 pb-5 pt-3 shrink-0"
-      style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
-    >
+    <div className="nex-msg-input-bar">
       {/* File Preview */}
       {file && (
         <div
@@ -110,29 +107,12 @@ export default function MessageInput({ roomId, placeholder }) {
         </div>
       )}
 
-      {/* Input Bar */}
-      <div
-        className="flex items-center gap-3 rounded-2xl px-4 py-2.5 transition-all duration-200"
-        style={{
-          background: "rgba(6,9,18,0.65)",
-          border: "1px solid rgba(255,255,255,0.08)",
-        }}
-        onFocus={(e) => {
-          e.currentTarget.style.borderColor = "rgba(34,211,238,0.28)";
-          e.currentTarget.style.boxShadow = "0 0 0 3px rgba(34,211,238,0.06)";
-        }}
-        onBlur={(e) => {
-          e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-          e.currentTarget.style.boxShadow = "none";
-        }}
-      >
+      {/* Input Row */}
+      <div className="nex-input-row w-full p-1 pl-4 pr-1 bg-[#1a2235] border-transparent focus-within:border-[#22D3EE] focus-within:bg-[#060912]">
         {/* Attach */}
         <button
           onClick={() => fileRef.current?.click()}
-          className="shrink-0 transition-colors duration-200 cursor-pointer"
-          style={{ color: "#64748B" }}
-          onMouseEnter={(e) => { e.currentTarget.style.color = "#22D3EE"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.color = "#64748B"; }}
+          className="shrink-0 transition-colors duration-200 cursor-pointer text-slate-500 hover:text-cyan-400"
           title="Attach file"
         >
           <Paperclip className="w-4 h-4" strokeWidth={2} />
@@ -152,7 +132,6 @@ export default function MessageInput({ roomId, placeholder }) {
           onChange={handleTyping}
           onKeyDown={handleKeyDown}
           placeholder={placeholder || "Type your message…"}
-          className="flex-1 bg-transparent text-white text-sm focus:outline-none py-1"
           style={{ caretColor: "#22D3EE" }}
         />
 
@@ -160,26 +139,16 @@ export default function MessageInput({ roomId, placeholder }) {
         <button
           onClick={handleSend}
           disabled={!canSend}
-          className="shrink-0 flex h-8 w-8 items-center justify-center rounded-full transition-all duration-200 cursor-pointer"
-          style={
-            canSend
-              ? {
-                  background: "linear-gradient(135deg, #7C3AED, #2563EB)",
-                  boxShadow: "0 4px 14px rgba(124,58,237,0.35)",
-                }
-              : {
-                  background: "rgba(255,255,255,0.06)",
-                  cursor: "not-allowed",
-                  opacity: 0.5,
-                }
-          }
+          className={`shrink-0 flex h-10 w-10 items-center justify-center rounded-[12px] transition-all duration-200 cursor-pointer ${
+            canSend ? 'bg-gradient-to-r from-violet-600 to-blue-600 shadow-md shadow-violet-500/20 hover:brightness-110' : 'bg-white/5 opacity-50 cursor-not-allowed'
+          }`}
           title="Send message"
         >
           {uploading ? (
-            <Loader2 className="w-3.5 h-3.5 text-white animate-spin" />
+            <Loader2 className="w-4 h-4 text-white animate-spin" />
           ) : (
             <Send
-              className="w-3.5 h-3.5"
+              className="w-4 h-4"
               strokeWidth={2}
               style={{ color: canSend ? "#fff" : "#64748B" }}
             />
