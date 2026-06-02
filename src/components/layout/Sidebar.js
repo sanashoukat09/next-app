@@ -6,6 +6,13 @@ import { MessageSquare, Hash, LogOut, User, Search, Bell } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+const NAV = [
+  { href: "/chat",               icon: Hash,         label: "Channels" },
+  { href: "/chat/dms",           icon: MessageSquare, label: "Direct Messages" },
+  { href: "/chat/search",        icon: Search,        label: "Search" },
+  { href: "/chat/profile",       icon: User,          label: "Profile" },
+];
+
 export default function Sidebar() {
   const { user, logout } = useAuthStore();
   const { onlineUsers } = useSocketStore();
@@ -15,115 +22,275 @@ export default function Sidebar() {
   const isOnline = onlineUsers.includes(user?.id);
   const totalUnread = Object.values(unreadCounts).reduce((a, b) => a + b, 0);
 
-  const navItems = [
-    { href: "/chat", icon: Hash, label: "Channels" },
-    { href: "/chat/dms", icon: MessageSquare, label: "Direct Messages" },
-    { href: "/chat/search", icon: Search, label: "Search" },
-    { href: "/chat/profile", icon: User, label: "Profile" },
-  ];
-
   return (
-    <div className="w-20 bg-[#111827]/72 backdrop-blur-xl border border-white/10 rounded-[28px] flex flex-col items-center py-6 gap-5 shrink-0 z-20 relative shadow-2xl">
+    <aside
+      className="fixed bottom-0 left-0 right-0 h-16 w-full flex flex-row items-center justify-around px-2.5 z-40 border-t border-white/8 rounded-t-[20px] rounded-b-none md:relative md:bottom-auto md:left-auto md:right-auto md:h-full md:w-[72px] md:flex-col md:py-5 md:gap-4 md:rounded-[22px] md:justify-start md:border md:border-white/8 shadow-2xl shrink-0"
+      style={{
+        background: "rgba(14, 21, 37, 0.85)",
+        backdropFilter: "blur(24px) saturate(180%)",
+        WebkitBackdropFilter: "blur(24px) saturate(180%)",
+      }}
+    >
 
       {/* Brand Logo */}
       <Link
         href="/chat"
-        className="w-11 h-11 bg-gradient-to-br from-violet-600 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg hover:scale-105 transition-all duration-200 border border-white/10 relative group mb-1 shrink-0"
+        className="group relative hidden md:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-200 hover:scale-105"
+        style={{
+          background: "linear-gradient(135deg, #7C3AED, #2563EB)",
+          boxShadow: "0 4px 16px rgba(124,58,237,0.35)",
+        }}
+        title="NexChat"
       >
-        <MessageSquare className="w-5 h-5 text-white" strokeWidth={2.5} />
-        <span className="absolute left-[65px] bg-slate-900 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap border border-white/10 z-50 shadow-2xl">
+        <MessageSquare className="h-5 w-5 text-white" strokeWidth={2.5} />
+
+        {/* Tooltip */}
+        <span
+          className="pointer-events-none absolute left-[56px] whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-semibold opacity-0 transition-all duration-200 hidden md:group-hover:opacity-100"
+          style={{
+            background: "rgba(14,21,37,0.96)",
+            border: "1px solid rgba(255,255,255,0.10)",
+            color: "#F1F5F9",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.40)",
+            backdropFilter: "blur(12px)",
+          }}
+        >
           NexChat
         </span>
       </Link>
 
-      <div className="w-8 h-[1px] bg-white/10 shrink-0" />
+      {/* Divider */}
+      <div className="hidden md:block h-px w-9 shrink-0" style={{ background: "rgba(255,255,255,0.07)" }} />
 
-      {/* Nav Items */}
-      <div className="flex flex-col gap-3.5 w-full items-center">
-        {navItems.map(({ href, icon: Icon, label }) => {
+      {/* Nav items */}
+      <div className="flex flex-row justify-around w-full gap-0 md:flex-col md:gap-2 md:items-center">
+        {NAV.map(({ href, icon: Icon, label }) => {
           const isActive = pathname === href;
           return (
             <Link
               key={href}
               href={href}
-              className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-250 group relative border ${
+              className="group relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200"
+              style={
                 isActive
-                  ? "bg-[#070B18]/70 border-[#22D3EE]/30 text-[#22D3EE] shadow-md shadow-[#22D3EE]/5"
-                  : "bg-transparent border-transparent text-slate-400 hover:bg-slate-900/60 hover:border-white/5 hover:text-white"
-              }`}
+                  ? {
+                      background: "rgba(124,58,237,0.18)",
+                      border: "1px solid rgba(124,58,237,0.35)",
+                      color: "#A78BFA",
+                      boxShadow: "0 0 16px rgba(124,58,237,0.15)",
+                    }
+                  : {
+                      background: "transparent",
+                      border: "1px solid transparent",
+                      color: "#64748B",
+                    }
+              }
+              onMouseEnter={(e) => {
+                if (!isActive) {
+                  e.currentTarget.style.background = "rgba(255,255,255,0.05)";
+                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
+                  e.currentTarget.style.color = "#CBD5E1";
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isActive) {
+                  e.currentTarget.style.background = "transparent";
+                  e.currentTarget.style.borderColor = "transparent";
+                  e.currentTarget.style.color = "#64748B";
+                }
+              }}
             >
-              <Icon
-                className="w-5 h-5 transition-all duration-200"
-                strokeWidth={2}
-              />
-              <span className="absolute left-[65px] bg-slate-900 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap border border-white/10 z-50 shadow-2xl">
+              <Icon className="h-[18px] w-[18px] transition-all duration-200" strokeWidth={2} />
+
+              {/* Active dot */}
+              {isActive && (
+                <span
+                  className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[3px] rounded-full hidden md:block"
+                  style={{ background: "linear-gradient(180deg, #7C3AED, #60A5FA)" }}
+                />
+              )}
+
+              {/* Tooltip */}
+              <span
+                className="pointer-events-none absolute left-[56px] whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-semibold opacity-0 transition-all duration-200 hidden md:group-hover:opacity-100"
+                style={{
+                  background: "rgba(14,21,37,0.96)",
+                  border: "1px solid rgba(255,255,255,0.10)",
+                  color: "#F1F5F9",
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.40)",
+                  backdropFilter: "blur(12px)",
+                  zIndex: 50,
+                }}
+              >
                 {label}
               </span>
             </Link>
           );
         })}
-      </div>
 
-      {/* Notifications */}
-      <Link
-        href="/chat/notifications"
-        className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-250 group relative border ${
-          pathname === "/chat/notifications"
-            ? "bg-[#070B18]/70 border-[#22D3EE]/30 text-[#22D3EE] shadow-md shadow-[#22D3EE]/5"
-            : "bg-transparent border-transparent text-slate-400 hover:bg-slate-900/60 hover:border-white/5 hover:text-white"
-        }`}
-      >
-        <Bell
-          className={`w-5 h-5 transition-all duration-200 ${
-            totalUnread > 0 && pathname !== "/chat/notifications"
-              ? "text-rose-400"
-              : ""
-          }`}
-          strokeWidth={2}
-        />
-        {totalUnread > 0 && (
-          <span className="absolute -top-1 -right-1 bg-rose-500 text-white text-[9px] rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1 font-bold shadow-md border border-slate-900">
-            {totalUnread > 99 ? "99+" : totalUnread}
-          </span>
-        )}
-        <span className="absolute left-[65px] bg-slate-900 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap border border-white/10 z-50 shadow-2xl">
-          Notifications
-        </span>
-      </Link>
+        {/* Notifications */}
+        {(() => {
+          const isActive = pathname === "/chat/notifications";
+          return (
+            <Link
+              href="/chat/notifications"
+              className="group relative flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-200"
+              style={
+                isActive
+                  ? {
+                      background: "rgba(124,58,237,0.18)",
+                      border: "1px solid rgba(124,58,237,0.35)",
+                      color: "#A78BFA",
+                      boxShadow: "0 0 16px rgba(124,58,237,0.15)",
+                    }
+                  : {
+                      background: "transparent",
+                      border: "1px solid transparent",
+                      color: totalUnread > 0 ? "#FB7185" : "#64748B",
+                    }
+              }
+              onMouseEnter={(e) => {
+                if (!isActive) {
+                  e.currentTarget.style.background = "rgba(255,255,255,0.05)";
+                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
+                  e.currentTarget.style.color = "#CBD5E1";
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (!isActive) {
+                  e.currentTarget.style.background = "transparent";
+                  e.currentTarget.style.borderColor = "transparent";
+                  e.currentTarget.style.color = totalUnread > 0 ? "#FB7185" : "#64748B";
+                }
+              }}
+            >
+              <Bell className="h-[18px] w-[18px]" strokeWidth={2} />
 
-      <div className="flex-1" />
+              {totalUnread > 0 && (
+                <span
+                  className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[9px] font-extrabold text-white"
+                  style={{
+                    background: "#FB7185",
+                    border: "2px solid #060912",
+                    boxShadow: "0 2px 8px rgba(251,113,133,0.40)",
+                  }}
+                >
+                  {totalUnread > 99 ? "99+" : totalUnread}
+                </span>
+              )}
 
-      {/* Avatar Profile */}
-      <Link href="/chat/profile" className="relative group hover:scale-105 transition-all duration-200 shrink-0">
-        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center text-white font-bold text-sm overflow-hidden border-2 border-white/10 shadow-md hover:ring-2 hover:ring-[#22D3EE]/25 transition">
+              {isActive && (
+                <span
+                  className="absolute -right-1 top-1/2 -translate-y-1/2 h-4 w-[3px] rounded-full hidden md:block"
+                  style={{ background: "linear-gradient(180deg, #7C3AED, #60A5FA)" }}
+                />
+              )}
+
+              <span
+                className="pointer-events-none absolute left-[56px] whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-semibold opacity-0 transition-all duration-200 hidden md:group-hover:opacity-100"
+                style={{
+                  background: "rgba(14,21,37,0.96)",
+                  border: "1px solid rgba(255,255,255,0.10)",
+                  color: "#F1F5F9",
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.40)",
+                  backdropFilter: "blur(12px)",
+                  zIndex: 50,
+                }}
+              >
+                Notifications
+              </span>
+            </Link>
+          );
+        })()}
+
+        {/* User Profile Avatar in Mobile Bottom Bar */}
+        <Link
+          href="/chat/profile"
+          className="group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-200 hover:scale-105"
+          style={{
+            background: "linear-gradient(135deg, #7C3AED, #2563EB)",
+            border: "2px solid rgba(255,255,255,0.10)",
+            overflow: "hidden",
+          }}
+        >
           {user?.avatar ? (
             <img
               src={`${process.env.NEXT_PUBLIC_SOCKET_URL}${user.avatar}`}
               alt="avatar"
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
             />
           ) : (
-            user?.username?.[0]?.toUpperCase()
+            <span className="text-xs font-bold text-white select-none">
+              {user?.username?.[0]?.toUpperCase()}
+            </span>
           )}
-        </div>
-        <div className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-slate-950 shadow-sm ${
-          isOnline ? "bg-[#34D399]" : "bg-slate-500"
-        }`} />
-        <span className="absolute left-[58px] bg-slate-900 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap border border-white/10 z-50 shadow-2xl">
-          @{user?.username}
-        </span>
-      </Link>
 
-      {/* Sign Out */}
-      <button
-        onClick={logout}
-        className="w-11 h-11 bg-transparent hover:bg-rose-500/10 border border-transparent hover:border-rose-500/20 rounded-2xl flex items-center justify-center transition-all duration-250 group relative active:scale-95 shrink-0 cursor-pointer"
-      >
-        <LogOut className="w-5 h-5 text-slate-400 group-hover:text-rose-400 transition-all duration-200" strokeWidth={2} />
-        <span className="absolute left-[65px] bg-slate-900 text-rose-400 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none whitespace-nowrap border border-rose-500/20 z-50 shadow-2xl">
-          Sign out
-        </span>
-      </button>
-    </div>
+          {/* Online dot */}
+          <span
+            className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full pulse-online"
+            style={{
+              background: isOnline ? "#34D399" : "#475569",
+              border: "2px solid #060912",
+            }}
+          />
+
+          {/* Tooltip */}
+          <span
+            className="pointer-events-none absolute left-[50px] whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-semibold opacity-0 transition-all duration-200 hidden md:group-hover:opacity-100"
+            style={{
+              background: "rgba(14,21,37,0.96)",
+              border: "1px solid rgba(255,255,255,0.10)",
+              color: "#F1F5F9",
+              boxShadow: "0 8px 24px rgba(0,0,0,0.40)",
+              backdropFilter: "blur(12px)",
+              zIndex: 50,
+            }}
+          >
+            @{user?.username}
+          </span>
+        </Link>
+
+        {/* Sign out */}
+        <button
+          onClick={logout}
+          className="group relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-all duration-200 active:scale-95 cursor-pointer"
+          style={{
+            background: "transparent",
+            border: "1px solid transparent",
+            color: "#64748B",
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.background = "rgba(251,113,133,0.10)";
+            e.currentTarget.style.borderColor = "rgba(251,113,133,0.20)";
+            e.currentTarget.style.color = "#FB7185";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.background = "transparent";
+            e.currentTarget.style.borderColor = "transparent";
+            e.currentTarget.style.color = "#64748B";
+          }}
+        >
+          <LogOut className="h-[17px] w-[17px] transition-colors duration-200" strokeWidth={2} />
+
+          <span
+            className="pointer-events-none absolute left-[56px] whitespace-nowrap rounded-xl px-3 py-1.5 text-[11px] font-semibold opacity-0 transition-all duration-200 hidden md:group-hover:opacity-100"
+            style={{
+              background: "rgba(14,21,37,0.96)",
+              border: "1px solid rgba(251,113,133,0.20)",
+              color: "#FB7185",
+              boxShadow: "0 8px 24px rgba(0,0,0,0.40)",
+              backdropFilter: "blur(12px)",
+              zIndex: 50,
+            }}
+          >
+            Sign out
+          </span>
+        </button>
+      </div>
+
+      <div className="hidden md:block flex-1" />
+
+    </aside>
   );
+}
 }

@@ -1,6 +1,7 @@
 "use client";
 import { useChatStore } from "@/store/chatStore";
 import Sidebar from "@/components/layout/Sidebar";
+import RoomsList from "@/components/rooms/RoomsList";
 import { Bell, Hash, CheckCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useSocketStore } from "@/store/socketStore";
@@ -22,76 +23,172 @@ export default function NotificationsPage() {
   };
 
   return (
-    <div className="flex h-screen bg-[#f0f2f5] text-[#1a1e2c] overflow-hidden font-sans">
+    <div
+      className="h-screen w-full flex flex-col md:flex-row gap-3 p-3 pb-20 md:p-4 lg:gap-4 lg:p-5 overflow-hidden"
+      style={{
+        background: "#060912",
+        backgroundImage: `
+          radial-gradient(ellipse 60% 50% at 80% 10%, rgba(124,58,237,0.10) 0%, transparent 60%),
+          radial-gradient(ellipse 40% 50% at 15% 80%, rgba(34,211,238,0.06) 0%, transparent 60%)
+        `,
+      }}
+    >
       <Sidebar />
+      <div className="hidden md:block w-[260px] shrink-0 h-full">
+        <RoomsList />
+      </div>
 
-      <div className="flex-1 overflow-y-auto bg-white">
-        <div className="max-w-2xl mx-auto px-8 py-12">
-
-          {/* Header */}
-          <div className="flex items-center justify-between mb-10 animate-fadeIn">
+      {/* Main Content Workspace */}
+      <div
+        className="flex-1 flex flex-col min-w-0 h-full overflow-hidden"
+        style={{
+          background: "rgba(14, 21, 37, 0.78)",
+          backdropFilter: "blur(24px) saturate(180%)",
+          WebkitBackdropFilter: "blur(24px) saturate(180%)",
+          border: "1px solid rgba(255,255,255,0.08)",
+          borderRadius: "22px",
+          boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
+        }}
+      >
+        {/* Header */}
+        <div
+          className="flex items-center justify-between px-6 shrink-0"
+          style={{ height: 60, borderBottom: "1px solid rgba(255,255,255,0.07)" }}
+        >
+          <div className="flex items-center gap-3">
+            <div
+              className="w-8 h-8 rounded-xl flex items-center justify-center"
+              style={{
+                background: "rgba(251,113,133,0.10)",
+                border: "1px solid rgba(251,113,133,0.20)",
+              }}
+            >
+              <Bell className="w-4 h-4 text-rose-400" strokeWidth={2} />
+            </div>
             <div>
-              <h1 className="text-2xl font-bold text-[#1a1e2c]">Notifications</h1>
-              <p className="text-[#5a6275] mt-1 text-sm font-medium">
+              <h2 className="text-white font-bold text-sm leading-tight">Notifications</h2>
+              <p className="text-slate-500 text-[11px] mt-0.5">
                 {totalUnread > 0
                   ? `You have ${totalUnread} unread message${totalUnread !== 1 ? "s" : ""}`
                   : "You're all caught up"}
               </p>
             </div>
-            {totalUnread > 0 && (
-              <div className="bg-[#ef4444]/10 border border-[#ef4444]/20 rounded-xl px-4 py-2 flex items-center gap-2">
-                <Bell className="w-4 h-4 text-[#ef4444]" strokeWidth={2} />
-                <span className="text-[#ef4444] font-bold text-xs">{totalUnread} unread</span>
+          </div>
+          
+          {totalUnread > 0 && (
+            <div
+              className="rounded-xl px-3 py-1.5 flex items-center gap-2 select-none animate-pulse"
+              style={{
+                background: "rgba(251,113,133,0.08)",
+                border: "1px solid rgba(251,113,133,0.20)",
+              }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+              <span className="text-rose-400 font-bold text-[10px] uppercase tracking-wider">{totalUnread} unread</span>
+            </div>
+          )}
+        </div>
+
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto p-6">
+          <div className="w-full max-w-2xl mx-auto">
+            {unreadRooms.length > 0 ? (
+              <div className="space-y-3.5 animate-fadeInUp">
+                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-4">
+                  Channels with unread messages
+                </p>
+                {unreadRooms.map((room, i) => (
+                  <button
+                    key={room._id}
+                    onClick={() => handleRoomClick(room)}
+                    className="w-full rounded-2xl p-5 flex items-center gap-5 transition-all duration-200 group text-left border cursor-pointer animate-fadeIn"
+                    style={{
+                      animationDelay: `${i * 45}ms`,
+                      background: "rgba(26,34,53,0.60)",
+                      border: "1px solid rgba(255,255,255,0.07)",
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = "rgba(124,58,237,0.28)";
+                      e.currentTarget.style.background = "rgba(26,34,53,0.80)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
+                      e.currentTarget.style.background = "rgba(26,34,53,0.60)";
+                    }}
+                  >
+                    {/* Channel Avatar */}
+                    <div
+                      className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-all duration-200"
+                      style={{
+                        background: "rgba(255,255,255,0.04)",
+                        borderColor: "rgba(255,255,255,0.08)",
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.background = "linear-gradient(135deg, #7C3AED, #2563EB)";
+                        e.currentTarget.style.borderColor = "transparent";
+                      }}
+                    >
+                      <Hash className="w-4 h-4 text-cyan-400 group-hover:text-white transition" strokeWidth={2.5} />
+                    </div>
+
+                    {/* Room Info */}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-white font-bold text-sm leading-snug group-hover:text-cyan-300 transition-colors">
+                        {room.name}
+                      </p>
+                      {room.description ? (
+                        <p className="text-slate-400 text-xs mt-0.5 truncate">{room.description}</p>
+                      ) : (
+                        <p className="text-slate-500 text-xs mt-0.5">Click to view messages</p>
+                      )}
+                    </div>
+
+                    {/* Unread & Action */}
+                    <div className="flex flex-col items-end gap-2.5 shrink-0 pl-4">
+                      <span
+                        className="text-white text-xs font-bold rounded-full min-w-6 h-6 flex items-center justify-center px-2 select-none"
+                        style={{
+                          background: "#FB7185",
+                          boxShadow: "0 2px 8px rgba(251,113,133,0.35)",
+                        }}
+                      >
+                        {unreadCounts[room._id]}
+                      </span>
+                      <span className="text-[9px] font-extrabold text-slate-500 group-hover:text-cyan-400 transition uppercase tracking-wider">
+                        View messages
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              /* Catch Up Empty State */
+              <div
+                className="flex flex-col items-center justify-center py-20 px-8 text-center animate-fadeIn rounded-[24px]"
+                style={{
+                  background: "rgba(26, 34, 53, 0.40)",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                }}
+              >
+                <div
+                  className="w-16 h-16 rounded-[22px] flex items-center justify-center mb-6"
+                  style={{
+                    background: "rgba(52,211,153,0.08)",
+                    border: "1px solid rgba(52,211,153,0.20)",
+                  }}
+                >
+                  <CheckCheck className="w-8 h-8 text-emerald-400" strokeWidth={2.5} />
+                </div>
+                <h3 className="text-white font-bold text-base">All caught up!</h3>
+                <p className="text-slate-500 text-sm mt-2 max-w-xs leading-relaxed">
+                  No unread messages or active mentions in any of your channels.
+                </p>
               </div>
             )}
           </div>
-
-          {/* Unread Rooms */}
-          {unreadRooms.length > 0 ? (
-            <div className="space-y-3 animate-fadeIn">
-              <p className="text-[10px] text-[#8a94a8] font-bold uppercase tracking-widest mb-4">
-                Channels with unread messages
-              </p>
-              {unreadRooms.map((room) => (
-                <button
-                  key={room._id}
-                  onClick={() => handleRoomClick(room)}
-                  className="w-full bg-white border border-[#e4e8f0] hover:border-[#1b63d4]/30 rounded-2xl p-5 flex items-center gap-5 transition-all duration-200 group text-left shadow-[0_2px_8px_rgba(0,0,0,0.04)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
-                >
-                  <div className="w-12 h-12 bg-[#eef3fd] rounded-xl flex items-center justify-center shrink-0 border border-[#dde8fa] group-hover:bg-[#1b63d4] group-hover:border-[#1b63d4] transition duration-200">
-                    <Hash className="w-5 h-5 text-[#1b63d4] group-hover:text-white transition" strokeWidth={2.5} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[#1a1e2c] font-bold text-sm">{room.name}</p>
-                    {room.description ? (
-                      <p className="text-[#5a6275] text-xs font-medium truncate mt-0.5">{room.description}</p>
-                    ) : (
-                      <p className="text-[#8a94a8] text-xs mt-0.5">Click to view messages</p>
-                    )}
-                  </div>
-                  <div className="flex flex-col items-end gap-2 shrink-0">
-                    <span className="bg-[#ef4444] text-white text-xs font-bold rounded-full min-w-6 h-6 flex items-center justify-center px-2 shadow-sm">
-                      {unreadCounts[room._id]}
-                    </span>
-                    <span className="text-[9px] font-bold text-[#8a94a8] group-hover:text-[#1b63d4] transition uppercase tracking-wider">
-                      View messages
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="flex flex-col items-center justify-center py-24 text-center animate-fadeIn bg-white border border-[#e4e8f0] rounded-2xl p-8 shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-              <div className="w-16 h-16 bg-[#f7f8fa] border border-[#e4e8f0] rounded-2xl flex items-center justify-center mb-6">
-                <CheckCheck className="w-9 h-9 text-[#22c98a]/80" strokeWidth={2} />
-              </div>
-              <p className="text-[#1a1e2c] font-bold text-base">All caught up!</p>
-              <p className="text-[#5a6275] text-sm mt-2 max-w-xs leading-relaxed">No new messages or mentions.</p>
-            </div>
-          )}
-
         </div>
       </div>
     </div>
   );
 }
+

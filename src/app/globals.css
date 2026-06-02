@@ -1,239 +1,410 @@
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════════════
+   NexChat — Unified Premium Dark Glassmorphism Design System
+   ═══════════════════════════════════════════════════════════════════ */
+
 @theme {
-  --color-primary: #7C3AED;
-  --color-primary-hover: #8B5CF6;
-  --color-accent: #22D3EE;
-  
-  --color-bg-app: #070B18;
-  --color-surface: #111827;
-  --color-elevated: #172033;
-  --color-glass: rgba(17, 24, 39, 0.72);
-  --color-border-subtle: rgba(148, 163, 184, 0.18);
-  --color-border-strong: rgba(129, 140, 248, 0.35);
-  
-  --color-success: #34D399;
-  --color-warning: #FBBF24;
-  --color-error: #FB7185;
-  
-  --color-text-main: #F8FAFC;
-  --color-text-secondary: #CBD5E1;
-  --color-text-muted: #94A3B8;
-  
-  --color-input-bg: #0F172A;
-  
-  --background-image-main-grad: linear-gradient(135deg, #070B18 0%, #0B1024 45%, #111827 100%);
-  --background-image-own-msg: linear-gradient(135deg, #7C3AED, #2563EB);
-  --background-image-btn-grad: linear-gradient(135deg, #7C3AED, #2563EB);
-  
-  --animate-fade-in: fadeIn 0.22s ease-out forwards;
-  --animate-slide-in-right: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --color-primary:           #7C3AED;
+  --color-primary-light:     #8B5CF6;
+  --color-primary-dark:      #6D28D9;
+  --color-accent:            #22D3EE;
+  --color-accent-dark:       #06B6D4;
+
+  --color-bg-app:            #060912;
+  --color-surface:           #0e1525;
+  --color-elevated:          #1a2235;
+  --color-glass:             rgba(14, 21, 37, 0.78);
+
+  --color-border:            rgba(255, 255, 255, 0.08);
+  --color-border-accent:     rgba(124, 58, 237, 0.35);
+  --color-border-cyan:       rgba(34, 211, 238, 0.30);
+
+  --color-success:           #34D399;
+  --color-warning:           #FBBF24;
+  --color-error:             #FB7185;
+
+  --color-text-1:            #F1F5F9;
+  --color-text-2:            #CBD5E1;
+  --color-text-3:            #94A3B8;
+  --color-text-4:            #64748B;
 }
 
-/* 🎨 NexChat Premium Dark-Glass Design System Variable Declarations */
+/* ── CSS Custom Properties ───────────────────────────────────────── */
 :root {
-  --primary-color: #7C3AED;       /* Deep Violet */
-  --primary-hover: #8B5CF6;       /* Bright Violet */
-  --secondary-color: #22D3EE;     /* Accent Cyan */
-  --background-color: #070B18;    /* Deep Midnight */
-  --surface-color: #111827;       /* Main Slate Card bg */
-  --elevated-surface: #172033;    /* Elevated card bg */
-  --glass-panel: rgba(17, 24, 39, 0.72);
-  --border-color: rgba(148, 163, 184, 0.18);
-  --strong-border: rgba(129, 140, 248, 0.35);
-  
-  --success-color: #34D399;       /* Light Emerald */
-  --warning-color: #FBBF24;       /* Soft Gold */
-  --error-color: #FB7185;         /* Soft Rose */
-  
-  --text-primary: #F8FAFC;        /* Slate 50 */
-  --text-secondary: #CBD5E1;      /* Slate 300 */
-  --text-muted: #94A3B8;          /* Slate 400 */
-  
-  --input-bg: #0F172A;            /* Dark Slate Input */
-  --own-bubble: linear-gradient(135deg, #7C3AED, #2563EB);
-  --other-bubble: #1E293B;
-  
-  --bg-gradient: linear-gradient(135deg, #070B18 0%, #0B1024 45%, #111827 100%);
+  /* Core Palette */
+  --primary:          #7C3AED;
+  --primary-light:    #8B5CF6;
+  --primary-dark:     #6D28D9;
+  --accent:           #22D3EE;
+  --accent-dark:      #06B6D4;
+
+  /* Backgrounds */
+  --bg-app:           #060912;
+  --bg-surface:       #0e1525;
+  --bg-elevated:      #1a2235;
+  --bg-glass:         rgba(14, 21, 37, 0.78);
+  --bg-input:         rgba(6, 9, 18, 0.70);
+
+  /* Borders */
+  --border:           rgba(255, 255, 255, 0.08);
+  --border-accent:    rgba(124, 58, 237, 0.35);
+  --border-cyan:      rgba(34, 211, 238, 0.30);
+  --border-strong:    rgba(255, 255, 255, 0.14);
+
+  /* Semantic Colors */
+  --success:          #34D399;
+  --warning:          #FBBF24;
+  --error:            #FB7185;
+
+  /* Text */
+  --text-1:           #F1F5F9;
+  --text-2:           #CBD5E1;
+  --text-3:           #94A3B8;
+  --text-4:           #64748B;
+
+  /* Gradients */
+  --grad-primary:     linear-gradient(135deg, #7C3AED, #2563EB);
+  --grad-accent:      linear-gradient(135deg, #06B6D4, #22D3EE);
+  --grad-bg:          radial-gradient(ellipse 80% 60% at 50% -20%, rgba(124,58,237,0.18) 0%, transparent 70%),
+                      radial-gradient(ellipse 60% 50% at 80% 80%, rgba(34,211,238,0.08) 0%, transparent 60%),
+                      linear-gradient(180deg, #060912 0%, #0a0f1e 100%);
+
+  /* Shadows */
+  --shadow-sm:        0 2px 8px rgba(0,0,0,0.35);
+  --shadow-md:        0 8px 24px rgba(0,0,0,0.45);
+  --shadow-lg:        0 20px 60px rgba(0,0,0,0.55);
+  --shadow-glow:      0 0 24px rgba(124,58,237,0.25);
+  --shadow-cyan:      0 0 20px rgba(34,211,238,0.18);
 }
 
-* {
+/* ── Reset & Base ────────────────────────────────────────────────── */
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-body {
-  background-color: var(--background-color);
-  background-image: var(--bg-gradient);
-  background-attachment: fixed;
-  color: var(--text-primary);
-  overflow: hidden;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+html {
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-/* Custom premium dark scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+body {
+  background-color: var(--bg-app);
+  background-image: var(--grad-bg);
+  background-attachment: fixed;
+  color: var(--text-1);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  line-height: 1.5;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--background-color);
+/* ── Scrollbar ───────────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 4px; height: 4px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--border-strong); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary-light); }
+
+/* ── Glass Panel Utility ─────────────────────────────────────────── */
+.nex-glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border);
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: 999px;
+/* ── Card ────────────────────────────────────────────────────────── */
+.nex-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-color);
+/* ── Panel (sidebar/column style) ───────────────────────────────── */
+.nex-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
 }
 
-/* Modern inputs custom system style */
+/* ── Input ───────────────────────────────────────────────────────── */
 .nex-input {
-  height: 44px;
-  background-color: var(--input-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  color: var(--text-primary);
+  height: 50px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-1);
   padding: 0 16px;
   font-size: 14px;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Inter', system-ui, sans-serif;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .nex-input:focus {
   outline: none;
-  border-color: var(--secondary-color);
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
-  background-color: #0b1120;
+  border-color: var(--border-cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12), inset 0 1px 0 rgba(255,255,255,0.04);
+  background: rgba(6, 9, 18, 0.9);
 }
 
-.nex-input::placeholder {
-  color: var(--text-muted);
-}
+.nex-input::placeholder { color: var(--text-4); }
 
-/* Primary buttons styling rules */
-.nex-btn {
-  height: 44px;
-  background: var(--own-bubble);
-  color: #ffffff;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 500;
-  border: none;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+/* ── Input Row (icon + input) ────────────────────────────────────── */
+.nex-input-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.25);
-}
-
-.nex-btn:hover:not(:disabled) {
-  filter: brightness(1.1);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
-}
-
-.nex-btn:active:not(:disabled) {
-  transform: scale(0.985) translateY(0);
-}
-
-.nex-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Secondary/Surface buttons */
-.nex-btn-secondary {
-  height: 44px;
-  background-color: var(--elevated-surface);
-  color: var(--text-primary);
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 500;
-  border: 1px solid var(--border-color);
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-}
-
-.nex-btn-secondary:hover {
-  background-color: var(--surface-color);
-  border-color: var(--secondary-color);
-  transform: translateY(-1px);
-}
-
-/* Card widgets */
-.nex-card {
-  background: var(--glass-panel);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-color);
+  gap: 12px;
+  height: 54px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  padding: 0 18px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.nex-input-row:focus-within {
+  border-color: var(--border-cyan);
+  box-shadow: 0 0 0 3px rgba(34,211,238,0.10);
+}
+.nex-input-row input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-1);
+  font-size: 14px;
+  line-height: 1;
+}
+.nex-input-row input::placeholder { color: var(--text-4); }
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.nex-btn {
+  height: 50px;
+  background: var(--grad-primary);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.30);
+  position: relative;
+  overflow: hidden;
+}
+.nex-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.nex-btn:hover:not(:disabled)::after { opacity: 1; }
+.nex-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 28px rgba(124,58,237,0.45);
+}
+.nex-btn:active:not(:disabled) { transform: scale(0.985) translateY(0); }
+.nex-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.nex-btn-secondary {
+  height: 50px;
+  background: var(--bg-elevated);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.nex-btn-secondary:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--border-cyan);
+  color: var(--text-1);
+  transform: translateY(-1px);
 }
 
-/* Text status alerts */
-.text-success { color: var(--success-color); }
-.text-warning { color: var(--warning-color); }
-.text-error { color: var(--error-color); }
-.text-secondary-label { color: var(--text-secondary); }
-
-/* Monospace configuration */
-.nex-mono {
-  font-family: 'Source Code Pro', Courier, monospace;
+/* ── Label ───────────────────────────────────────────────────────── */
+.nex-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-/* Animations */
+/* ── Section Divider ─────────────────────────────────────────────── */
+.nex-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+/* ── Badge ───────────────────────────────────────────────────────── */
+.nex-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 6px;
+  background: var(--error);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 999px;
+  border: 2px solid var(--bg-app);
+}
+
+/* ── Gradient Text ───────────────────────────────────────────────── */
+.nex-gradient-text {
+  background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.75) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nex-gradient-text-primary {
+  background: linear-gradient(135deg, #A78BFA 0%, #60A5FA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Status Colors ───────────────────────────────────────────────── */
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-error   { color: var(--error); }
+
+/* ── Orb / Glow Blobs ────────────────────────────────────────────── */
+.nex-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+}
+.nex-orb-violet {
+  background: radial-gradient(circle, rgba(124,58,237,0.35) 0%, transparent 70%);
+}
+.nex-orb-cyan {
+  background: radial-gradient(circle, rgba(34,211,238,0.20) 0%, transparent 70%);
+}
+
+/* ── Animations ──────────────────────────────────────────────────── */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideInRight {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.22s ease-out forwards;
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
-.animate-slideInRight {
-  animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
-/* Pulsing Status online indicators */
-.pulse-online {
-  position: relative;
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-18px) scale(1.03); }
 }
 
-.pulse-online::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: var(--success-color);
-  animation: ripple 2s infinite ease-in-out;
-  opacity: 0.4;
-  top: 0;
-  left: 0;
-  z-index: -1;
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(18px) scale(0.97); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
 }
 
 @keyframes ripple {
-  0% { transform: scale(1); opacity: 0.4; }
-  100% { transform: scale(2.2); opacity: 0; }
+  0%   { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes bounce3 {
+  0%, 80%, 100% { transform: translateY(0); }
+  40%           { transform: translateY(-5px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,0); }
+  50%       { box-shadow: 0 0 20px 4px rgba(34,211,238,0.15); }
+}
+
+.animate-fadeIn       { animation: fadeIn 0.22s ease-out forwards; }
+.animate-fadeInUp     { animation: fadeInUp 0.32s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-slideInRight { animation: slideInRight 0.28s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-slideInLeft  { animation: slideInLeft 0.28s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-scaleIn      { animation: scaleIn 0.22s cubic-bezier(0.16,1,0.3,1) forwards; }
+.animate-float        { animation: float 6s ease-in-out infinite; }
+.animate-float-rev    { animation: floatReverse 7s ease-in-out infinite; }
+
+/* ── Online Pulse ────────────────────────────────────────────────── */
+.pulse-online {
+  position: relative;
+}
+.pulse-online::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--success);
+  animation: ripple 2.4s ease-out infinite;
+  opacity: 0;
+}
+
+/* ── Typing Dot ──────────────────────────────────────────────────── */
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: bounce3 1.2s ease-in-out infinite;
+  display: inline-block;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.30s; }
+
+/* ── Mono Font ───────────────────────────────────────────────────── */
+.nex-mono {
+  font-family: 'Source Code Pro', 'JetBrains Mono', Courier, monospace;
 }
